@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SERVERA est un serveur de développement Node.js léger avec rechargement automatique et partage sur le réseau local. Installez-le avec npm et prévisualisez vos sites statiques en quelques secondes.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SERVERA — Serveur de développement Node.js">
+    <meta property="og:description" content="Lancez un serveur local, rechargez votre navigateur automatiquement et partagez votre site sur le réseau local.">
+    <meta property="og:locale" content="fr_FR">
+    <title>SERVERA — Serveur de développement Node.js avec rechargement en direct</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Calistoga&family=Cormorant+SC:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Noticia+Text:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <a href="#accueil" aria-label="SERVERA, accueil">
+            SERVER.mg
+        </a>
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+                <li><a href="#installation">Installation</a></li>
+                <li><a href="#utilisation">Utilisation</a></li>
+                <li><a href="#a-propos">À propos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" aria-labelledby="titre-principal">
+            <p>Un outil pour les développeurs web</p>
+            <h1 id="titre-principal">Prévisualisez votre site avec SERVERA</h1>
+            <p>Un serveur de développement Node.js léger pour vos sites statiques : démarrez votre projet en local, voyez vos changements se recharger automatiquement et partagez un aperçu avec les appareils de votre réseau.</p>
+            <p>
+                <a href="#installation">Installer SERVERA</a>
+                <a href="https://github.com/AngeliHerimpitia/servera">Voir le code source sur GitHub</a>
+            </p>
+            <p>Créé à Madagascar 🇲🇬, pour les développeurs du monde entier.</p>
+        </section>
+
+        <section id="fonctionnalites" aria-labelledby="titre-fonctionnalites">
+            <h2 id="titre-fonctionnalites">Tout le nécessaire pour prévisualiser un site statique</h2>
+            <p>SERVERA vous aide à tester vos pages web pendant leur développement, directement depuis votre terminal.</p>
+            <ul>
+                <li><strong>Serveur HTTP local :</strong> servez les fichiers de votre projet dans votre navigateur.</li>
+                <li><strong>Rechargement automatique :</strong> le navigateur se met à jour lorsque des fichiers surveillés sont ajoutés, modifiés ou supprimés.</li>
+                <li><strong>Partage sur le réseau local :</strong> ouvrez votre aperçu depuis un autre appareil connecté au même réseau.</li>
+                <li><strong>Port configurable :</strong> choisissez le port qui convient à votre projet.</li>
+                <li><strong>Installation npm :</strong> installez la commande globalement et lancez-la depuis votre terminal.</li>
+            </ul>
+        </section>
+
+        <section id="installation" aria-labelledby="titre-installation">
+            <h2 id="titre-installation">Installer SERVERA avec npm</h2>
+            <p>Vous avez besoin de <a href="https://nodejs.org/">Node.js</a> et de npm. Installez ensuite SERVERA globalement :</p>
+            <pre><code>npm install -g servera-mg</code></pre>
+            <p>La commande <code>servera</code> est alors disponible dans votre terminal.</p>
+            <p><a href="https://www.npmjs.com/package/servera-mg">Consulter SERVERA sur npm</a></p>
+        </section>
+
+        <section id="utilisation" aria-labelledby="titre-utilisation">
+            <h2 id="titre-utilisation">Démarrer en quelques secondes</h2>
+            <p>Dans le terminal, placez-vous dans le dossier de votre projet, puis démarrez SERVERA :</p>
+            <pre><code>cd mon-projet
+servera go .</code></pre>
+            <p>Ouvrez <a href="http://localhost:3000">http://localhost:3000</a> dans votre navigateur. SERVERA sert le dossier courant et actualise l'aperçu quand vos fichiers changent.</p>
+
+            <h3>Commandes courantes</h3>
+            <dl>
+                <dt><code>servera go ./public</code></dt>
+                <dd>Démarrer le serveur pour un dossier précis.</dd>
+                <dt><code>servera go . --port 4000</code></dt>
+                <dd>Utiliser le port 4000 au lieu du port par défaut.</dd>
+                <dt><code>servera go . --host</code></dt>
+                <dd>Autoriser l'accès depuis les autres appareils du réseau local.</dd>
+                <dt><code>servera go . --port 4000 --host</code></dt>
+                <dd>Combiner un port personnalisé et le partage sur le réseau local.</dd>
+                <dt><code>servera stop</code></dt>
+                <dd>Arrêter le serveur.</dd>
+                <dt><code>servera --help</code></dt>
+                <dd>Afficher l'aide et les commandes disponibles.</dd>
+            </dl>
+        </section>
+
+        <section id="fonctionnement" aria-labelledby="titre-fonctionnement">
+            <h2 id="titre-fonctionnement">Comment fonctionne SERVERA ?</h2>
+            <p>SERVERA s'appuie sur le module HTTP de Node.js pour servir les fichiers, sur Chokidar pour surveiller leurs changements et sur WebSocket pour signaler au navigateur qu'il doit se recharger. L'option réseau permet aux appareils du même réseau local d'accéder à l'aperçu.</p>
+        </section>
+
+        <section id="a-propos" aria-labelledby="titre-a-propos">
+            <h2 id="titre-a-propos">Un outil indépendant, créé à Madagascar</h2>
+            <p>SERVERA est un projet open source créé par <strong>Angeli Herimpitia</strong>. Développé à Madagascar, il est conçu pour aider les développeurs web partout dans le monde à tester et partager simplement leurs sites statiques.</p>
+            <p>Le projet est distribué sous licence MIT. Vous pouvez consulter la documentation, signaler un problème ou contribuer sur GitHub.</p>
+            <ul>
+                <li><a href="https://github.com/AngeliHerimpitia/servera">Dépôt et documentation sur GitHub</a></li>
+                <li><a href="https://github.com/AngeliHerimpitia/servera/issues">Signaler un problème</a></li>
+                <li><a href="https://www.npmjs.com/package/servera-mg">Paquet npm servera-mg</a></li>
+                <li><a href="https://github.com/AngeliHerimpitia/servera/blob/main/LICENSE">Licence MIT</a></li>
+            </ul>
+        </section>
+
+        <section id="questions" aria-labelledby="titre-questions">
+            <h2 id="titre-questions">Questions fréquentes</h2>
+            <h3>SERVERA est-il destiné à héberger un site en production ?</h3>
+            <p>Non. SERVERA est un outil de développement pour prévisualiser des sites statiques. Il n'est pas présenté comme un serveur de production.</p>
+            <h3>Comment ouvrir mon site sur un téléphone ou un autre ordinateur ?</h3>
+            <p>Lancez SERVERA avec l'option <code>--host</code>, puis utilisez l'adresse réseau indiquée par le programme sur un appareil connecté au même réseau local.</p>
+            <h3>Comment changer le port ?</h3>
+            <p>Ajoutez l'option <code>--port</code> suivie du numéro souhaité, par exemple <code>servera go . --port 4000</code>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 SERVERA — Créé à Madagascar 🇲🇬 pour les développeurs du monde entier.</p>
+        <p><a href="https://github.com/AngeliHerimpitia">Créé par Angeli Herimpitia</a> · Licence MIT</p>
+    </footer>
+</body>
+</html>
