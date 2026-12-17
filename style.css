@@ -1,7 +1,11 @@
+:root {
+    
+}
 *, ::before, ::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  scroll-behavior: smooth;
 }
 body {
     user-select: none;
@@ -14,12 +18,66 @@ h1 {
 section {
     background-color: red;
     margin-top: 5px;
+    padding: 10px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.5;
 }
 header {
     display : flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap : 10px;
     padding: 10px;
     padding:0;
+    background-color: #f1f1f1;
+    height: 10vh;
+    position: fixed;
+    width: 100%;
+    top: 0;
 }
-
+nav {
+    
+}
+#logo {
+    font-weight: bold;
+    letter-spacing: 0.07em;
+    font-size: 20px;
+    font-family: 'Barlow Semi Condensed';
+    margin: 3px;
+    text-shadow: 0 10px 10px rgb(131, 129, 129);
+    color: black;
+    cursor: pointer;
+    transition: transform 0.1s ;
+}
+#logo:hover {
+    /* transform: translateY(2px); */
+    transform: scale(0.98);
+}
+#navigation-main {
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+    justify-content: flex-end;
+    margin-right: 10px;
+}
+#navigation-main a, #navigation-main li {
+    font-size: 17px;
+    transition:  0.5s ease-out;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+}
+a, li {
+    text-decoration: none;
+    color: black;
+    list-style-type: none;
+}
+#navigation-main li:hover {
+    transform: scale(1.2);
+    margin: 0 5px;
+}
 
