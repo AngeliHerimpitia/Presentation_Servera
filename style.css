@@ -12,19 +12,70 @@ body {
     cursor: default;
     background-color: #f1f1f1;
 }
+h2, h1 {
+    font-family:'Roboto', 'Arial Narrow', Arial, sans-serif;
+}
 h1 {
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: clamp(20px, 10vw, 100px);
+    line-height: 0.9;
+    margin-top: 4vh;
+    font-weight: 100;
+    
+}
+h1 span {
+    display: inline-block;
+    background-image: linear-gradient(to top, white, #068b20 );
+    font-weight: bold;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    /* animation: mikisaka 2s infinite ease-out; */
+}
+@keyframes mikisaka {
+    0% {
+        transform: translateX(0px);
+    }
+    20% {
+        transform: translateX(10px);
+    }
+    30% {
+        transform: translateX(15px);
+    }
+    40% {
+        transform: translateX(20px);
+    }
+    50% {
+        transform: translateX(25px);
+    }
+    60% {
+        transform: translateX(30px);
+    }
+    70% {
+        transform: translateX(35px);
+    }
+    80% {
+        transform: translateX(40px);
+    }
+    90% {
+        transform: translateX(50px);
+    }
+    100% {
+        transform: translateX(55px);
+    }
 }
 section {
-    background-color: red;
-    margin-top: 5px;
+    background-color: #fff;
     padding: 10px;
     height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content:flex-start;
     align-items: center;
     line-height: 1.5;
+    gap: 10px;
+}
+section p {
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
 }
 header {
     display : flex;
@@ -32,11 +83,12 @@ header {
     gap : 10px;
     padding: 10px;
     padding:0;
-    background-color: #f1f1f1;
+    background-color: #fff;
     height: 10vh;
     position: fixed;
     width: 100%;
     top: 0;
+    /* border: 1px solid; */
 }
 nav {
     
@@ -47,10 +99,14 @@ nav {
     font-size: 20px;
     font-family: 'Barlow Semi Condensed';
     margin: 3px;
-    text-shadow: 0 10px 10px rgb(131, 129, 129);
+    /* text-shadow: 0 2px 40px  grey; */
     color: black;
     cursor: pointer;
     transition: transform 0.1s ;
+    background-image: linear-gradient(to top, white, #068b20 );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 #logo:hover {
     /* transform: translateY(2px); */
@@ -70,6 +126,7 @@ nav {
     font-weight: 500;
     font-size: 0.95rem;
     letter-spacing: 0.01em;
+    
 }
 a, li {
     text-decoration: none;
@@ -79,5 +136,18 @@ a, li {
 #navigation-main li:hover {
     transform: scale(1.2);
     margin: 0 5px;
+    text-shadow: 0 5px 10px rgb(0, 0, 0);
 }
 
+h2 {
+    margin-top: 7vh;
+}
+section a {
+    color:blue;
+    text-decoration-line: underline;
+    font-weight: bolder;
+}
+code {
+    background-color: #bdb7b78a;
+    
+}
