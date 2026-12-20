@@ -132,11 +132,12 @@
             for (let r = 0; r < pivot; r++) {
                 let line = '';
                 for (let c = 0; c < W; c++) {
-                    const fan = 0.75 + 0.25 * wave(t - 0.4);                       // l'éventail se resserre puis s'étale
-                    const dx = (c - px) * CW, dy = pivot - r;
-                    const ang = Math.atan2(dx, dy) / fan, rad = Math.hypot(dx, dy);
+                    const dx = (c - px) * CW, dy = pivot - r, rad = Math.hypot(dx, dy);
+                    const grip = Math.min(1, Math.max(0, (rad - 10) / 14));        // 0 près du récepteur (fixe) → 1 loin
+                    const fan = 1 - (1 - (0.75 + 0.25 * wave(t - 0.4))) * grip;    // l'éventail ne bouge que loin de la base
+                    const ang = Math.atan2(dx, dy) / fan;
                     const sector = Math.floor((ang + Math.PI / 2) / SW);
-                    const keep = sector >= leafMin + Math.round(3 * (1 - wave(t))) &&       // jusqu'à 3 feuilles de moins à gauche…
+                    const keep = rad < 10 || sector >= leafMin + Math.round(3 * (1 - wave(t))) &&       // jusqu'à 3 feuilles de moins à gauche…
                                  sector <= leafMax - Math.round(3 * (1 - wave(t - 0.9)));     // … et à droite, une par une
                     const sx = Math.round(px + (rad * Math.sin(ang)) / CW);
                     const sy = Math.round(pivot - rad * Math.cos(ang));

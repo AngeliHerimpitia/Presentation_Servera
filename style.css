@@ -1,14 +1,18 @@
-
+/* ==========================================================================
+   SERVERA — le site est un terminal
+   Fond aurore verte, fenêtre de terminal centrée, chaque section dans un
+   cadre à titre incrusté (comme les panneaux "Hardware" / "Session").
+   ========================================================================== */
 
 :root {
-    --term-bg: rgba(18, 32, 25, 0.68);
-    --lime: #b4e38a;
-    --leaf: #a3dcb4;
-    --mint: #86d9b4;
+    --term-bg: rgba(12, 34, 22, 0.66);
+    --lime: #b9f05a;
+    --leaf: #7fe3a0;
+    --mint: #52dba8;
     --amber: #f0d28f;
     --text: #eef5ef;
     --muted: rgba(238, 245, 239, 0.68);
-    --line: rgba(190, 228, 200, 0.38);
+    --line: rgba(150, 235, 170, 0.42);
     --bar-h: 2.75rem;
 
     --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
